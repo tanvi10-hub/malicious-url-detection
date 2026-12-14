@@ -10,8 +10,6 @@ links reported up to October 2026.
 |---|---|
 | ![Zomato classified as benign](docs/screenshot-safe.png) | ![PayPal look-alike classified as phishing](docs/screenshot-phishing.png) |
 
-
-
 ## 🚀 Quick start
 
 Needs Python 3.11 or newer.

@@ -1,6 +1,5 @@
 """
 Malicious URL Detector - Flask web app.
-Built by Tanvi Gode, Astha Singh and Gayatri Tasalwar.
 
 Run from the project folder:  python src/app.py   (then open http://localhost:5000)
 """
