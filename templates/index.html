@@ -54,13 +54,13 @@
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🎯</div>
-                <h3>Highly Accurate</h3>
-                <p>99%+ accuracy powered by Random Forest and advanced feature extraction</p>
+                <h3>Honestly Tested</h3>
+                <p>Random Forest model tested on websites it never saw during training (results in the README)</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🔒</div>
                 <h3>Privacy Protected</h3>
-                <p>Your data stays secure. No URLs are logged or stored</p>
+                <p>The URLs you check are not logged or stored</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">📊</div>
@@ -74,8 +74,8 @@
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🌍</div>
-                <h3>Always Available</h3>
-                <p>24/7 online protection and analysis for all URL types</p>
+                <h3>Look-alike Aware</h3>
+                <p>Fake addresses such as google.tk or paypal.com.evil.xyz are never treated as trusted</p>
             </div>
         </div>
     </section>
@@ -238,9 +238,10 @@
             <div class="examples-box">
                 <h3>🌐 Try These Examples</h3>
                 <div class="example-buttons">
-                    <button class="example-btn" onclick="analyzeExampleURL('https://www.google.com')">Google (Safe)</button>
-                    <button class="example-btn" onclick="analyzeExampleURL('https://www.github.com')">GitHub (Safe)</button>
-                    <button class="example-btn" onclick="analyzeExampleURL('https://www.amazon.com')">Amazon (Safe)</button>
+                    <button class="example-btn" onclick="analyzeExampleURL('https://www.google.com')">Google (safe)</button>
+                    <button class="example-btn" onclick="analyzeExampleURL('https://www.zomato.com')">Zomato (safe)</button>
+                    <button class="example-btn" onclick="analyzeExampleURL('https://google.tk/login')">google.tk (fake)</button>
+                    <button class="example-btn" onclick="analyzeExampleURL('http://paypal.com.secure-login.xyz/verify')">PayPal look-alike</button>
                 </div>
             </div>
         </div>

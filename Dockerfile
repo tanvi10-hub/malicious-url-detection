@@ -9,11 +9,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    gcc \
-    && rm -rf /var/lib/apt/lists/*
-
 # Copy requirements first (better layer caching)
 COPY requirements.txt .
 
@@ -26,7 +21,7 @@ COPY src/ src/
 COPY templates/ templates/
 COPY static/ static/
 
-# Writable models dir (AUTO_DOWNLOAD_MODELS or mounted artifacts)
+# Writable models dir: files are downloaded here on first start (or mounted)
 RUN mkdir -p models
 
 # Create non-root user for security

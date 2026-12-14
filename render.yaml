@@ -1,6 +1,5 @@
 # Render Blueprint: https://render.com/docs/blueprint-spec
-# After first deploy, set MODEL_URL and ENCODER_URL in the Render dashboard
-# (GitHub Release asset URLs or any HTTPS direct download links to your .pkl files).
+# The model files are downloaded from the v2.0.0 GitHub Release on first start.
 services:
   - type: web
     name: malicious-url-detector
@@ -20,7 +19,3 @@ services:
         generateValue: true
       - key: AUTO_DOWNLOAD_MODELS
         value: "true"
-      - key: MODEL_URL
-        sync: false
-      - key: ENCODER_URL
-        sync: false

@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   app:
     build: .
@@ -8,18 +6,15 @@ services:
       - "5000:5000"
     environment:
       - FLASK_ENV=production
-      - DEBUG=False
-      - AUTO_DOWNLOAD_MODELS=false
+      # Missing model files are downloaded from the GitHub Release at start-up.
+      - AUTO_DOWNLOAD_MODELS=true
     volumes:
-      - ./src:/app/src
-      - ./templates:/app/templates
-      - ./static:/app/static
-      - ./rf_model_v2.pkl:/app/rf_model_v2.pkl
-      - ./label_encoder.pkl:/app/label_encoder.pkl
+      # Model files live in ./models on your machine (kept between restarts).
+      - ./models:/app/models
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5000/"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 5s
+      start_period: 60s

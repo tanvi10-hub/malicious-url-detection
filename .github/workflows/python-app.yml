@@ -1,34 +1,50 @@
-name: Python Application
+name: Tests
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, develop ]
+    branches: [ main ]
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
 
     steps:
     - uses: actions/checkout@v5
 
-    - name: Set up Python
+    - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@v6
       with:
-        python-version: '3.11'
+        python-version: ${{ matrix.python-version }}
         cache: 'pip'
 
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
+        pip install -r requirements.txt
         pip install flake8 pytest
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
     - name: Lint with flake8
       run: |
-        flake8 src/ --count --select=E9,F63,F7,F82 --show-source --statistics
+        # Fail on syntax errors and undefined names; report the rest as warnings.
+        flake8 src/ tests/ config.py --count --select=E9,F63,F7,F82 --show-source --statistics
+        flake8 src/ tests/ config.py --count --exit-zero --max-line-length=127 --statistics
 
-    - name: Test with pytest
-      run: |
-        if [ -d tests ]; then pytest tests/ -v; else echo "No tests found"; fi
+    - name: Cache model files
+      uses: actions/cache@v4
+      with:
+        path: models/*.pkl
+        key: model-v3
+
+    - name: Run tests (downloads the model from the v2.0.0 release)
+      run: pytest tests/ -v
+
+    - name: Check the app starts
+      run: python -c "from src.app import app; print(app.test_client().get('/health').get_json())"

@@ -4,17 +4,18 @@ This guide covers deployment options for the Malicious URL Detector on various p
 
 ## 📋 Prerequisites
 
-- Python 3.9 or higher
+- Python 3.11 or higher
 - Git
 - pip (Python package manager)
-- Models files (`rf_model_v2.pkl`, `label_encoder.pkl`)
+- Model files (`rf_model_v3.pkl`, `label_encoder_v3.pkl`): downloaded automatically from the
+  [v2.0.0 release](https://github.com/tanvi10-hub/malicious-url-detection/releases/tag/v2.0.0) on first start
 
 ## 🔧 Local Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/malicious-url-detection.git
+git clone https://github.com/tanvi10-hub/malicious-url-detection.git
 cd malicious-url-detection
 ```
 
@@ -46,28 +47,12 @@ cp .env.example .env
 # IMPORTANT: Change SECRET_KEY for production
 ```
 
-### 5. Provide model files (choose one option)
+### 5. Model files
 
-**Option A: Keep files local (development)**
-
-Place model files in the `models/` directory:
-
-```
-models/
-├── rf_model_v2.pkl
-└── label_encoder.pkl
-```
-
-**Option B: Download at startup (recommended for GitHub deploys)**
-
-Do not commit large model files. Upload them to cloud storage (or GitHub Releases)
-and set these environment variables:
-
-```bash
-AUTO_DOWNLOAD_MODELS=true
-MODEL_URL=https://your-host/path/rf_model_v2.pkl
-ENCODER_URL=https://your-host/path/label_encoder.pkl
-```
+Nothing to do: on first start the app downloads `rf_model_v3.pkl` (18 MB) and
+`label_encoder_v3.pkl` from the v2.0.0 GitHub Release into `models/`.
+To use your own files, put them in `models/` (or set `MODEL_URL` / `ENCODER_URL`).
+To train them yourself, see "Train the model" in the README.
 
 ### 6. Run the application
 
@@ -101,13 +86,7 @@ heroku create your-app-name
 heroku config:set FLASK_ENV=production
 heroku config:set SECRET_KEY=$(python -c 'import secrets; print(secrets.token_hex(32))')
 
-# Add model files
-# Option 1: Use Git LFS (Large File Storage)
-git lfs install
-git add models/*.pkl
-git commit -m "Add model files"
-
-# Option 2: Download from cloud storage (see section below)
+# Model files are downloaded from the GitHub Release on first start.
 
 # Deploy
 git push heroku main
@@ -420,13 +399,14 @@ For deployment issues:
 | `SECRET_KEY` | - | Flask secret key (MUST change) |
 | `PORT` | 5000 | Port to listen on |
 | `HOST` | 0.0.0.0 | Host to bind to |
-| `MODEL_PATH` | models/rf_model_v2.pkl | Path to ML model |
-| `ENCODER_PATH` | models/label_encoder.pkl | Path to label encoder |
+| `MODEL_PATH` | models/rf_model_v3.pkl | Path to ML model |
+| `ENCODER_PATH` | models/label_encoder_v3.pkl | Path to label encoder |
 | `LOG_LEVEL` | INFO | Logging level |
-| `AUTO_DOWNLOAD_MODELS` | false | Download model artifacts if missing |
-| `MODEL_URL` | - | Direct URL to `rf_model_v2.pkl` |
-| `ENCODER_URL` | - | Direct URL to `label_encoder.pkl` |
+| `AUTO_DOWNLOAD_MODELS` | true | Download model files if missing |
+| `MODEL_URL` | v2.0.0 release | Direct URL to `rf_model_v3.pkl` |
+| `ENCODER_URL` | v2.0.0 release | Direct URL to `label_encoder_v3.pkl` |
 | `MODEL_DOWNLOAD_TIMEOUT` | 120 | Download timeout in seconds |
+| `MAX_URL_LENGTH` | 2000 | Longest URL accepted |
 
 ---
 

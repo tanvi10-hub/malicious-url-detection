@@ -1,10 +1,14 @@
 # Model files (not stored in Git)
 
-The trained weights (`.pkl`) are **ignored by Git** on purpose:
+The trained files are kept out of Git and published as assets of the
+[v2.0.0 GitHub Release](https://github.com/tanvi10-hub/malicious-url-detection/releases/tag/v2.0.0):
 
-- They are large (often hundreds of MB). GitHub **rejects files over 100 MB** in normal commits.
-- Keeping them local avoids bloating every clone.
+- `rf_model_v3.pkl` - Random Forest (60 trees, depth 16), about 18 MB
+- `label_encoder_v3.pkl` - class names (benign, defacement, malware, phishing)
 
-**For your machine:** keep `rf_model_v2.pkl` and `label_encoder.pkl` in this folder (same names as in `config.py`).
+The app downloads them into this folder the first time it starts
+(`AUTO_DOWNLOAD_MODELS=true`, the default). To make them yourself, run
+`python src/train_model.py` (see the README, "Train the model").
 
-**For Render / sharing:** upload both files to a **[GitHub Release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)** as release assets, then set `MODEL_URL` and `ENCODER_URL` to the direct download links in your host’s environment variables (see `DEPLOYMENT.md`).
+The older `rf_model_v2.pkl` (release v1.0.1) is not compatible with the current
+code: it used different features and is the model that called google.com phishing.
