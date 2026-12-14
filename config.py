@@ -27,11 +27,11 @@ class Config:
     PORT = int(os.getenv('PORT', 5000))
 
     # Models (paths are relative to the project folder)
-    MODEL_PATH = os.path.join(BASE_DIR, os.getenv('MODEL_PATH', 'models/rf_model_v3.pkl'))
-    ENCODER_PATH = os.path.join(BASE_DIR, os.getenv('ENCODER_PATH', 'models/label_encoder_v3.pkl'))
+    MODEL_PATH = os.path.join(BASE_DIR, os.getenv('MODEL_PATH', 'models/rf_model_v4.pkl'))
+    ENCODER_PATH = os.path.join(BASE_DIR, os.getenv('ENCODER_PATH', 'models/label_encoder_v4.pkl'))
     # If the files are missing they are downloaded from the model-files branch.
-    MODEL_URL = os.getenv('MODEL_URL', f'{RELEASE_URL}/rf_model_v3.pkl')
-    ENCODER_URL = os.getenv('ENCODER_URL', f'{RELEASE_URL}/label_encoder_v3.pkl')
+    MODEL_URL = os.getenv('MODEL_URL', f'{RELEASE_URL}/rf_model_v4.pkl')
+    ENCODER_URL = os.getenv('ENCODER_URL', f'{RELEASE_URL}/label_encoder_v4.pkl')
     AUTO_DOWNLOAD_MODELS = os.getenv('AUTO_DOWNLOAD_MODELS', 'true').lower() == 'true'
     MODEL_DOWNLOAD_TIMEOUT = int(os.getenv('MODEL_DOWNLOAD_TIMEOUT', 120))
     MAX_URL_LENGTH = int(os.getenv('MAX_URL_LENGTH', 2000))
@@ -48,7 +48,7 @@ class Config:
         'netflix.com', 'github.com', 'wikipedia.org', 'reddit.com', 'yahoo.com',
         'bing.com', 'adobe.com', 'dropbox.com', 'spotify.com', 'paypal.com',
         'ebay.com', 'whatsapp.com', 'telegram.org', 'zoom.us', 'slack.com',
-        'wordpress.com', 'shopify.com', 'salesforce.com', 'stackoverflow.com',
+        'shopify.com', 'salesforce.com', 'stackoverflow.com',
         'python.org', 'flipkart.com', 'sbi.co.in', 'irctc.co.in', 'gov.in',
     }
 

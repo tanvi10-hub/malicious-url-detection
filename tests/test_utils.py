@@ -53,6 +53,8 @@ def test_trusted_sites(url):
     'https://evil.com/?r=google.com',     # trusted name in the query
     'https://google.com@evil.com/',       # user-info trick: the real host is evil.com
     'http://142.250.183.14/',             # bare IP
+    'https://sites.google.com/view/x/login',  # anyone can publish on Google Sites
+    'https://docs.google.com/forms/d/e/x/viewform',
 ])
 def test_lookalikes_are_not_trusted(url):
     assert not is_trusted_url(normalize_url(url), TRUSTED)
@@ -74,3 +76,18 @@ def test_is_valid_url(url, ok):
 def test_normalize_url_adds_https_only_when_missing():
     assert normalize_url('example.com') == 'https://example.com'
     assert normalize_url('http://example.com') == 'http://example.com'
+
+
+def test_free_hosting_and_shortener():
+    f = extract_features('https://microsoft-365-login.framer.app/', KW)
+    assert f['is_free_hosting'] == 1 and f['brand_outside_domain'] == 1
+    assert extract_features('https://xolvi.web.app/', KW)['is_free_hosting'] == 1
+    assert extract_features('https://qrco.de/rh6il879txju', KW)['is_shortener'] == 1
+    assert extract_features('https://www.zomato.com', KW)['is_free_hosting'] == 0
+
+
+def test_brand_features():
+    assert extract_features('https://paypal.com.secure-login.xyz/verify', KW)['brand_outside_domain'] == 1
+    assert extract_features('https://paypal-secure-login.com', KW)['brand_in_domain_with_extra'] == 1
+    real = extract_features('https://www.paypal.com/in/home', KW)
+    assert real['brand_outside_domain'] == 0 and real['brand_in_domain_with_extra'] == 0

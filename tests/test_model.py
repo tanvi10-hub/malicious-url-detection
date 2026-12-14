@@ -31,6 +31,9 @@ def test_real_sites_are_benign_without_the_trusted_list(models, no_trusted_list,
     'https://google.tk/login',
     'https://paypal.com.secure-login.xyz/verify',
     'http://google.verify-account.tk/login',
+    'https://microsoft-365-login.framer.app/',      # phishing on a free website builder
+    'https://qrco.de/rh6il879txju',                 # link shortener
+    'https://sites.google.com/view/kundenservicenotice/login',
 ])
 def test_lookalike_sites_are_not_safe(models, url):
     from src.predictor import analyze_url

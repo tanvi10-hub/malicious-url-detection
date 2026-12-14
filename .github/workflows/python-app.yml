@@ -41,7 +41,7 @@ jobs:
       uses: actions/cache@v4
       with:
         path: models/*.pkl
-        key: model-v3
+        key: model-v4
 
     - name: Run tests (downloads the model from the model-files branch)
       run: pytest tests/ -v
