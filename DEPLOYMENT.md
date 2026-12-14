@@ -8,7 +8,7 @@ This guide covers deployment options for the Malicious URL Detector on various p
 - Git
 - pip (Python package manager)
 - Model files (`rf_model_v3.pkl`, `label_encoder_v3.pkl`): downloaded automatically from the
-  [v2.0.0 release](https://github.com/tanvi10-hub/malicious-url-detection/releases/tag/v2.0.0) on first start
+  [`model-files` branch](https://github.com/tanvi10-hub/malicious-url-detection/tree/model-files) on first start
 
 ## 🔧 Local Setup
 
@@ -50,7 +50,7 @@ cp .env.example .env
 ### 5. Model files
 
 Nothing to do: on first start the app downloads `rf_model_v3.pkl` (18 MB) and
-`label_encoder_v3.pkl` from the v2.0.0 GitHub Release into `models/`.
+`label_encoder_v3.pkl` from the repo's `model-files` branch into `models/`.
 To use your own files, put them in `models/` (or set `MODEL_URL` / `ENCODER_URL`).
 To train them yourself, see "Train the model" in the README.
 
@@ -403,8 +403,8 @@ For deployment issues:
 | `ENCODER_PATH` | models/label_encoder_v3.pkl | Path to label encoder |
 | `LOG_LEVEL` | INFO | Logging level |
 | `AUTO_DOWNLOAD_MODELS` | true | Download model files if missing |
-| `MODEL_URL` | v2.0.0 release | Direct URL to `rf_model_v3.pkl` |
-| `ENCODER_URL` | v2.0.0 release | Direct URL to `label_encoder_v3.pkl` |
+| `MODEL_URL` | model-files branch | Direct URL to `rf_model_v3.pkl` |
+| `ENCODER_URL` | model-files branch | Direct URL to `label_encoder_v3.pkl` |
 | `MODEL_DOWNLOAD_TIMEOUT` | 120 | Download timeout in seconds |
 | `MAX_URL_LENGTH` | 2000 | Longest URL accepted |
 

@@ -10,7 +10,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-RELEASE_URL = 'https://github.com/tanvi10-hub/malicious-url-detection/releases/download/v2.0.0'
+# Model files live on the repo's 'model-files' branch (kept out of main).
+RELEASE_URL = 'https://raw.githubusercontent.com/tanvi10-hub/malicious-url-detection/model-files'
 
 
 class Config:
@@ -28,7 +29,7 @@ class Config:
     # Models (paths are relative to the project folder)
     MODEL_PATH = os.path.join(BASE_DIR, os.getenv('MODEL_PATH', 'models/rf_model_v3.pkl'))
     ENCODER_PATH = os.path.join(BASE_DIR, os.getenv('ENCODER_PATH', 'models/label_encoder_v3.pkl'))
-    # If the files are missing they are downloaded from the GitHub Release.
+    # If the files are missing they are downloaded from the model-files branch.
     MODEL_URL = os.getenv('MODEL_URL', f'{RELEASE_URL}/rf_model_v3.pkl')
     ENCODER_URL = os.getenv('ENCODER_URL', f'{RELEASE_URL}/label_encoder_v3.pkl')
     AUTO_DOWNLOAD_MODELS = os.getenv('AUTO_DOWNLOAD_MODELS', 'true').lower() == 'true'

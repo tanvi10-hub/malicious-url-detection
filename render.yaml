@@ -1,5 +1,5 @@
 # Render Blueprint: https://render.com/docs/blueprint-spec
-# The model files are downloaded from the v2.0.0 GitHub Release on first start.
+# The model files are downloaded from the repo's model-files branch on first start.
 services:
   - type: web
     name: malicious-url-detector

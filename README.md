@@ -29,7 +29,7 @@ python src/app.py
 ```
 
 Open http://localhost:5000. On first start the app downloads the model
-(18 MB) from the [v2.0.0 release](https://github.com/tanvi10-hub/malicious-url-detection/releases/tag/v2.0.0).
+(18 MB) from the repo's [`model-files` branch](https://github.com/tanvi10-hub/malicious-url-detection/tree/model-files).
 
 Command-line version:
 
@@ -103,7 +103,7 @@ The two tests disagree because the Kaggle labels are noisy (for example,
 `tools.ietf.org/html/rfc893` is labelled phishing) and its benign URLs are
 mostly long article links, while the real-world set is home pages and live attacks.
 
-## 🔧 What was fixed (v2.0.0)
+## 🔧 What was fixed (December 2026)
 
 The first version reported **96.9% accuracy** in the notebook, but in use it
 called almost every real website phishing (`stackoverflow.com` 94%,

@@ -43,7 +43,7 @@ jobs:
         path: models/*.pkl
         key: model-v3
 
-    - name: Run tests (downloads the model from the v2.0.0 release)
+    - name: Run tests (downloads the model from the model-files branch)
       run: pytest tests/ -v
 
     - name: Check the app starts
