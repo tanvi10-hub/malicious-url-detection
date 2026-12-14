@@ -1,0 +1,119 @@
+{
+  "model": "RandomForestClassifier",
+  "params": {
+    "n_estimators": 60,
+    "max_depth": 16,
+    "min_samples_leaf": 5
+  },
+  "training_rows": 711395,
+  "tranco_top": 100000,
+  "test_rows": 149017,
+  "split": "by registered domain, 80/20",
+  "classes": [
+    "benign",
+    "defacement",
+    "malware",
+    "phishing"
+  ],
+  "test_accuracy": 0.6996047430830039,
+  "safe_vs_unsafe": {
+    "accuracy": 0.717018863619587,
+    "malicious_caught": 0.8734568592745278,
+    "benign_wrongly_flagged": 0.34987162783568365
+  },
+  "real_world": {
+    "rows": 48812,
+    "accuracy": 0.9513849053511432,
+    "malicious_caught": 0.9801688109481275,
+    "benign_wrongly_flagged": 0.07739900024584119,
+    "caught_by_source": {
+      "openphish": 0.6666666666666666,
+      "urlhaus": 0.9840703559279848
+    }
+  },
+  "per_class": {
+    "benign": {
+      "precision": 0.9232,
+      "recall": 0.6501,
+      "f1-score": 0.763,
+      "support": 104384.0
+    },
+    "defacement": {
+      "precision": 0.7041,
+      "recall": 0.8641,
+      "f1-score": 0.776,
+      "support": 17408.0
+    },
+    "malware": {
+      "precision": 0.9549,
+      "recall": 0.8287,
+      "f1-score": 0.8874,
+      "support": 3451.0
+    },
+    "phishing": {
+      "precision": 0.3614,
+      "recall": 0.7776,
+      "f1-score": 0.4935,
+      "support": 23774.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      67863,
+      5253,
+      98,
+      31170
+    ],
+    [
+      1105,
+      15043,
+      8,
+      1252
+    ],
+    [
+      237,
+      116,
+      2860,
+      238
+    ],
+    [
+      4306,
+      952,
+      29,
+      18487
+    ]
+  ],
+  "feature_importance": {
+    "has_risky_extension": 0.1036,
+    "tld_length": 0.0876,
+    "domain_length": 0.0796,
+    "has_ip_address": 0.0564,
+    "num_digits": 0.0481,
+    "num_ampersand": 0.0461,
+    "path_length": 0.0414,
+    "num_equals": 0.0402,
+    "host_entropy": 0.0395,
+    "num_special_chars": 0.0394,
+    "url_length": 0.0389,
+    "host_digits": 0.0377,
+    "num_dots": 0.0369,
+    "url_entropy": 0.0359,
+    "query_length": 0.0357,
+    "num_slashes": 0.035,
+    "subdomain_length": 0.0328,
+    "num_hyphens": 0.0291,
+    "num_path_segments": 0.0263,
+    "host_length": 0.0247,
+    "num_subdomains": 0.0221,
+    "num_question": 0.0187,
+    "num_underscores": 0.0162,
+    "has_suspicious_keyword": 0.0088,
+    "num_percent": 0.0066,
+    "has_suspicious_tld": 0.0043,
+    "has_prefix_suffix": 0.004,
+    "has_port": 0.0026,
+    "has_double_slash": 0.0012,
+    "num_at": 0.0005,
+    "is_punycode": 0.0
+  }
+}

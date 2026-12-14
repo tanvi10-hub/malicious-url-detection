@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    container_name: malicious-url-detector
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      # Missing model files are downloaded from the GitHub Release at start-up.
+      - AUTO_DOWNLOAD_MODELS=true
+    volumes:
+      # Model files live in ./models on your machine (kept between restarts).
+      - ./models:/app/models
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
