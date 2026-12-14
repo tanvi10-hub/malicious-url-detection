@@ -11,10 +11,8 @@
 
 **Please do not open public GitHub issues for security vulnerabilities.**
 
-If you discover a security vulnerability, please report it by email to the project maintainers:
-- Tanvi Gode
-- Astha Singh
-- Gayatri Tasalwar
+If you discover a security vulnerability, please contact the maintainer,
+Tanvi Gode ([@tanvi10-hub](https://github.com/tanvi10-hub)), through GitHub.
 
 Include the following information:
 1. Type of vulnerability
